@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>অ্যাকাউন্ট খুলুন | লিকুইড গ্লাস লগইন</title>
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --fg: #e8eefc;
+      --muted: #a6b0cf;
+      --card: rgba(255, 255, 255, .08);
+      --stroke: rgba(255, 255, 255, .18);
+      --accent1: #6ee7f9;
+      --accent2: #8b5cf6;
+      --accent3: #22d3ee;
+      --success: #22c55e;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.05);
+    }
+
+    /* Light Mode Variables */
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --fg: #1e293b;
+      --muted: #64748b;
+      --card: rgba(255, 255, 255, .6);
+      --stroke: rgba(0, 0, 0, .1);
+      --shadow: 0 10px 30px rgba(0,0,0,.05);
+    }
+
+    * { box-sizing: border-box; transition: background 0.3s ease, color 0.3s ease; }
+    html, body { height: 100%; margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; overflow-x: hidden; }
+    
+    body {
+      color: var(--fg);
+      background: var(--bg);
+      display: flex; justify-content: center; align-items: center; min-height: 100vh;
+    }
+
+    /* Floating blobs */
+    .blob { position: fixed; filter: blur(60px); opacity: .4; pointer-events: none; z-index: 0; }
+    .blob.one { width: 400px; height: 400px; background: var(--accent2); top: -10%; left: -10%; }
+    .blob.two { width: 300px; height: 300px; background: var(--accent1); bottom: -10%; right: -10%; }
+
+    .wrap { position: relative; z-index: 1; width: min(1000px, 95%); padding: 20px; }
+    .shell { display: grid; grid-template-columns: 1.2fr 1fr; gap: 25px; }
+    @media (max-width: 850px) { .shell { grid-template-columns: 1fr; } }
+
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Theme Toggle */
+    .theme-switcher { position: absolute; top: -50px; right: 0; }
+    .btn-circle { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--stroke); background: var(--card); color: var(--fg); cursor: pointer; display: grid; place-items: center; }
+
+    /* Forms */
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; background: rgba(0,0,0,0.05); padding: 5px; border-radius: 12px; }
+    .tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; border-radius: 8px; color: var(--muted); }
+    .tab.active { background: var(--accent2); color: white; }
+
+    .field { position: relative; margin-bottom: 15px; }
+    .field input { width: 100%; padding: 15px; border-radius: 12px; border: 1px solid var(--stroke); background: rgba(255,255,255,0.05); color: var(--fg); outline: none; }
+    .field label { position: absolute; left: 15px; top: 15px; color: var(--muted); pointer-events: none; transition: 0.2s; }
+    .field input:focus + label, .field input:not(:placeholder-shown) + label { top: -10px; left: 10px; font-size: 12px; background: var(--accent2); color: white; padding: 2px 8px; border-radius: 4px; }
+
+    .btn { width: 100%; padding: 15px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--accent2), var(--accent1)); color: white; font-weight: bold; cursor: pointer; transition: 0.3s; }
+    .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    .status { margin-top: 15px; padding: 10px; border-radius: 8px; display: none; font-size: 14px; text-align: center; }
+    .show { display: block; }
+    .success { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+    .error { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+    .pass-toggle { position: absolute; right: 15px; top: 15px; cursor: pointer; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+
+  <div class="wrap">
+    <div class="theme-switcher">
+      <button id="themeToggle" class="btn-circle">🌙</button>
+    </div>
+
+    <div class="shell">
+      <div class="glass" style="display: flex; flex-direction: column; justify-content: center;">
+        <h1 style="font-size: 32px; margin-bottom: 10px;">LiquidGlass UI</h1>
+        <p style="color: var(--muted); line-height: 1.6;">আমাদের প্রিমিয়াম ড্যাশবোর্ডে আপনাকে স্বাগতম। আধুনিক গ্লাস ইফেক্ট এবং দ্রুততম ভেরিফিকেশন সিস্টেমের অভিজ্ঞতা নিন।</p>
+        <div style="margin-top: 20px; font-size: 14px; color: var(--accent1);">● হোয়াটসঅ্যাপ ভিত্তিক দ্রুত রেজিস্ট্রেশন</div>
+        <div style="margin-top: 10px; font-size: 14px; color: var(--accent1);">● ১০০% সুরক্ষিত এনক্রিপ্টেড ডাটা</div>
+      </div>
+
+      <div class="glass">
+        <div class="tabs">
+          <div id="tabReg" class="tab active">রেজিস্ট্রেশন</div>
+          <div id="tabLog" class="tab">লগইন</div>
+        </div>
+
+        <form id="registerForm">
+          <div class="field">
+            <input type="text" id="regName" placeholder=" " required>
+            <label>আপনার নাম</label>
+          </div>
+          <div class="field">
+            <input type="tel" id="regPhone" placeholder=" " required>
+            <label>ফোন নম্বর</label>
+          </div>
+          <button type="submit" class="btn">WhatsApp-এ আবেদন করুন</button>
+          <div id="regStatus" class="status"></div>
+        </form>
+
+        <form id="loginForm" style="display: none;">
+          <div class="field">
+            <input type="email" id="logEmail" placeholder=" " required>
+            <label>ইমেইল</label>
+          </div>
+          <div class="field">
+            <input type="password" id="logPass" placeholder=" " required>
+            <label>পাসওয়ার্ড</label>
+            <span class="pass-toggle" id="togglePass">👁️</span>
+          </div>
+          <button type="submit" class="btn">লগইন করুন</button>
+          <div id="logStatus" class="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WA_NUMBER = "8801604877271";
+
+    // Tab Switching
+    const tabReg = document.getElementById('tabReg');
+    const tabLog = document.getElementById('tabLog');
+    const regForm = document.getElementById('registerForm');
+    const logForm = document.getElementById('loginForm');
+
+    tabReg.onclick = () => {
+      tabReg.classList.add('active'); tabLog.classList.remove('active');
+      regForm.style.display = 'block'; logForm.style.display = 'none';
+    };
+
+    tabLog.onclick = () => {
+      tabLog.classList.add('active'); tabReg.classList.remove('active');
+      logForm.style.display = 'block'; regForm.style.display = 'none';
+    };
+
+    // Dark/Light Mode
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.onclick = () => {
+      const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeBtn.textContent = isDark ? '☀️' : '🌙';
+    };
+
+    // Show/Hide Password
+    const togglePass = document.getElementById('togglePass');
+    const logPass = document.getElementById('logPass');
+    togglePass.onclick = () => {
+      const isPass = logPass.type === 'password';
+      logPass.type = isPass ? 'text' : 'password';
+      togglePass.textContent = isPass ? '🔒' : '👁️';
+    };
+
+    // WhatsApp Integration
+    regForm.onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById('regName').value;
+      const phone = document.getElementById('regPhone').value;
+      const msg = `হ্যালো, আমি নতুন অ্যাকাউন্ট খুলতে চাই।\nনাম: ${name}\nফোন: ${phone}`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+      
+      const status = document.getElementById('regStatus');
+      status.className = 'status show success';
+      status.textContent = 'আপনার রিকোয়েস্ট পাঠানো হয়েছে!';
+    };
+
+    // Login Simulation
+    logForm.onsubmit = (e) => {
+      e.preventDefault();
+      const status = document.getElementById('logStatus');
+      status.className = 'status show error';
+      status.textContent = 'ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।';
+    };
+  </script>
+</body>
+</html>
